@@ -15,9 +15,20 @@ INSERT INTO films(title, genre_id) VALUES ('Терминатор', (SELECT genre
 INSERT INTO films(title, genre_id) VALUES ('Матрица', (SELECT genres.id FROM genres WHERE code = 'action'));
 INSERT INTO films(title, genre_id) VALUES ('Властелин колец', (SELECT genres.id FROM genres WHERE code = 'fantasy'));
 
+INSERT INTO clients (fio, phone) VALUES ('Лысенко Игорь Петрович', '+11121111111');
+INSERT INTO clients (fio, phone) VALUES ('Георгиев Станислав Игоревич', '+33354111166');
+INSERT INTO clients (fio, phone) VALUES ('Иригоров Павел Викторович', '+77754673266');
 
+INSERT INTO screenings(hall_id, film_id, base_price, datetime) VALUES
+       ((SELECT halls.id FROM halls ORDER BY random() LIMIT 1),
+       (SELECT films.id FROM films ORDER BY random() LIMIT 1),
+        CEILING(RANDOM() * 20),
+        NOW() + interval '1 second');
 
-CALL create_clients(1510000);
-CALL create_films(1510000);
-CALL create_screenings(50000);
-CALL create_tickets(1500);
+INSERT INTO tickets(screening_id, client_id, line,place,price,date_of_purchase) VALUES
+       ((SELECT screenings.id FROM screenings ORDER BY random() LIMIT 1),
+         (SELECT clients.id FROM clients ORDER BY random() LIMIT 1),
+    CEILING(RANDOM() * 3),
+    CEILING(RANDOM() * 10),
+    CEILING(RANDOM() * 20),
+    NOW());
