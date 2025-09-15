@@ -19,6 +19,7 @@ INSERT INTO clients (fio, phone) VALUES ('Лысенко Игорь Петров
 INSERT INTO clients (fio, phone) VALUES ('Георгиев Станислав Игоревич', '+33354111166');
 INSERT INTO clients (fio, phone) VALUES ('Иригоров Павел Викторович', '+77754673266');
 
+
 INSERT INTO screenings(hall_id, film_id, base_price, datetime) VALUES
        ((SELECT halls.id FROM halls ORDER BY random() LIMIT 1),
        (SELECT films.id FROM films ORDER BY random() LIMIT 1),

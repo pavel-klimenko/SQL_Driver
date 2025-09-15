@@ -62,3 +62,21 @@ CREATE TABLE tickets (
   FOREIGN KEY (screening_id) REFERENCES screenings (id) ON DELETE CASCADE,
   FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE CASCADE
 );
+
+CREATE TABLE payments (
+    id serial primary key,
+    client_id INT,
+    ticket_id INT,
+    sum FLOAT,
+    datetime TIMESTAMP,
+    FOREIGN KEY (ticket_id) REFERENCES tickets (id) ON DELETE CASCADE,
+    FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE CASCADE
+);
+
+CREATE TABLE wallets (
+  id serial primary key,
+  client_id INT,
+  cash FLOAT,
+  FOREIGN KEY (client_id) REFERENCES clients (id) ON DELETE CASCADE
+);
+
